@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Review | Luis Munoz ePortfolio</title>
+  <meta name="description" content="A recorded walkthrough of the original CS 360 app, the problems I found, and the plan to fix them.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Luis Munoz <span>Computer Science ePortfolio</span></a>
+      <nav aria-label="Portfolio sections"><ul><li><a href="index.html">Self-Assessment</a></li><li><a href="code-review.html" aria-current="page">Code Review</a></li><li><a href="software-design.html">Software Design</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="databases.html">Databases</a></li></ul></nav>
+    </div>
+  </header>
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Code review</h1>
+      <p class="lead">A recorded walkthrough of the original CS 360 app, the problems I found, and the plan to fix them.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap">
+
+    <section aria-labelledby="video-h">
+      <h2 id="video-h">Video</h2>
+      <video class="video" controls preload="metadata" poster="assets/code-review-poster.jpg" src="https://github.com/Luis-Mun/android-mvvm-refactor/releases/download/capstone-v1.0/CS499-Code-Review-Luis-Munoz.mp4">
+        Your browser cannot play this video here. <a href="https://github.com/Luis-Mun/android-mvvm-refactor/releases/download/capstone-v1.0/CS499-Code-Review-Luis-Munoz.mp4">Download the code review video</a>.
+      </video>
+      <p class="note">If the player does not start, <a href="https://github.com/Luis-Mun/android-mvvm-refactor/releases/download/capstone-v1.0/CS499-Code-Review-Luis-Munoz.mp4">download the video (MP4, about 200 MB)</a> or open the
+      <a href="https://github.com/Luis-Mun/android-mvvm-refactor/releases/tag/capstone-v1.0">GitHub release</a> that hosts it.</p>
+      <ul class="downloads"><li><a href="documents/CS-499-Code-Review-Slides-Luis-Munoz.pptx">Code review slides</a> <span>PowerPoint, with speaker notes</span></li></ul>
+    </section>
+    <section aria-labelledby="what-h">
+      <h2 id="what-h">What the review covers</h2>
+      <p>The review was recorded before any enhancement, for an audience of peers and a manager. It walks through the
+      existing app, analyzes its structure, logic, efficiency, security, testing, and documentation with file and line
+      references, and presents the plan for each category with the course outcomes it supports.</p>
+      <dl class="facts"><div><dt>Existing functionality</dt><dd>Login and registration, a two-column inventory grid, and an SMS alert when stock runs out.</dd></div><div><dt>Software design findings</dt><dd>Activities ran SQL, validation, and SMS directly; a hard-coded test item; no update or delete; template-only tests.</dd></div><div><dt>Algorithm findings</dt><dd>No search or sorting; every insert re-read the whole table; quantity stored as text, which breaks sorting.</dd></div><div><dt>Database and security findings</dt><dd>Plain-text passwords, no per-user data, an upgrade that dropped every table, and backups that could copy the database.</dd></div><div><dt>Original code</dt><dd><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/original-cs360">original-cs360 on GitHub</a></dd></div></dl>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luis Munoz &middot; B.S. Computer Science, Southern New Hampshire University &middot; CS 499 Capstone, December 2026</p>
+      <p><a href="https://github.com/Luis-Mun">GitHub</a> &middot; <a href="https://github.com/Luis-Mun/android-mvvm-refactor">Artifact repository</a></p>
+    </div>
+  </footer>
+</body>
+</html>

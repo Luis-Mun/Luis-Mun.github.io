@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Design | Luis Munoz ePortfolio</title>
+  <meta name="description" content="Restructuring the app into Model-View-ViewModel layers so each part has one job and the logic can be tested.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Luis Munoz <span>Computer Science ePortfolio</span></a>
+      <nav aria-label="Portfolio sections"><ul><li><a href="index.html">Self-Assessment</a></li><li><a href="code-review.html">Code Review</a></li><li><a href="software-design.html" aria-current="page">Software Design</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="databases.html">Databases</a></li></ul></nav>
+    </div>
+  </header>
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Enhancement 1: Software design and engineering</h1>
+      <p class="lead">Restructuring the app into Model-View-ViewModel layers so each part has one job and the logic can be tested.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap">
+
+    
+    <div class="compare">
+      <section class="panel before" aria-labelledby="orig-h">
+        <h2 id="orig-h">Original (CS 360)</h2>
+        <ul class="filelist"><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/LoginActivity.java">LoginActivity.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/MainActivity.java">MainActivity.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/CustomAdapter.java">CustomAdapter.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/DatabaseHelper.java">DatabaseHelper.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/original-cs360">Whole original project</a></li></ul>
+      </section>
+      <section class="panel after" aria-labelledby="enh-h">
+        <h2 id="enh-h">Enhanced (CS 499)</h2>
+        <ul class="filelist"><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/main/java/com/example/firstapp_luismunoz/ui/main/MainViewModel.java">MainViewModel.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/main/java/com/example/firstapp_luismunoz/ui/main/MainActivity.java">MainActivity.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/app/src/main/java/com/example/firstapp_luismunoz/data/repository">Repositories</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/app/src/test/java/com/example/firstapp_luismunoz">Unit tests</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/docs/architecture.md">Architecture notes</a></li></ul>
+      </section>
+    </div>
+    <section aria-labelledby="sum-h">
+      <h2 id="sum-h">At a glance</h2>
+      <dl class="facts"><div><dt>What changed</dt><dd>Four classes that mixed screens, SQL, and SMS became View, ViewModel, Repository, and Room layers.</dd></div><div><dt>Skills</dt><dd>Software architecture, separation of concerns, LiveData, background threading, unit testing, documentation.</dd></div><div><dt>Evidence</dt><dd>Tests that run without a device; rotation keeps data; logout clears the back stack; SMS reports real results.</dd></div><div><dt>Outcomes</dt><dd>Fully met 4; strong progress on 1 and 5; 3 partially (design trade-offs).</dd></div></dl>
+      <div class="shots"><figure><img src="assets/grid.jpg" alt="Inventory grid with Apples quantity 5 and Bananas quantity 0, each with minus, plus and delete buttons" loading="lazy"><figcaption>Inventory grid with update and delete</figcaption></figure><figure><img src="assets/phone.jpg" alt="Alert phone number dialog showing an error for a number that is too short" loading="lazy"><figcaption>Alert number setting, validated</figcaption></figure></div>
+    </section>
+    <section aria-labelledby="nar-h">
+      <h2 id="nar-h">Narrative</h2>
+      <article class="prose narrative">
+        <h2>Artifact Description</h2>
+<p>My artifact is an inventory-tracking Android app written in Java, which I built in CS 360 Mobile Architecture and Programming during the summer of 2026 and last changed in August 2026. A user registers and logs in, keeps a grid of inventory items with quantities, and gets an SMS alert when an item runs out. The original version had four Java classes. LoginActivity and MainActivity handled the screens, and both also opened the database, ran SQL, validated input, and sent text messages. DatabaseHelper held the raw SQLite code, and CustomAdapter fed database cursors straight into the grid. The enhanced version, in my android-mvvm-refactor repository, keeps the same features but reorganizes them into a Model-View-ViewModel (MVVM) architecture with Room, a repository layer, and automated tests.</p>
+<h2>Why I Selected This Artifact</h2>
+<p>I chose this app because it was the clearest example in my coursework of code that worked but was hard to change. In my code review, almost every finding traced back to one design problem: the Activities did everything. The add button inserted a hard-coded item named Apples with a quantity of zero, the phone number for alerts was typed into the code twice, update and delete were never written, and the only tests were the Android Studio templates. That made it a good candidate for a software design enhancement, because fixing the structure would fix most of the other problems with it. It is also the artifact I use in all three categories, so a reviewer can follow one application through the whole ePortfolio.</p>
+<p>Several parts of the enhanced app show my software development skills. The View layer, LoginActivity, MainActivity, and ItemAdapter, now only displays state and forwards taps. LoginViewModel and MainViewModel hold the logic and validation, survive screen rotation, and expose LiveData that the screens observe. Repository interfaces sit between the ViewModels and the Room DAOs and run database work on a background thread, which follows the separation of concerns that Android&#x27;s own architecture guide recommends (Android Developers, n.d.). Because the ViewModels depend on interfaces, I could test them with in-memory fake repositories. The project now has 31 JVM unit tests and three instrumented Room tests, all passing, where the original had a test that checked whether two plus two equals four.</p>
+<p>I also completed the specific improvements I promised in the code review. The hard-coded item is now a real add-item form with validation, and each item has plus, minus, and delete buttons. SMS code moved into a SmsNotifier class that uses the current SmsManager API instead of the deprecated getDefault() call. The phone number is no longer in the source code. The user enters it from a menu, a Validator rule checks it, and it is stored in private app preferences. The original app showed &quot;SMS sent&quot; as soon as it handed off the text. Now a PendingIntent reports back whether the message was actually sent, so the toast is accurate. Every failed save shows its own message instead of a generic one. LoginActivity closes after login, and a new Log out option clears the back stack, so the Back button can no longer reopen a filled-in login screen. I also replaced leftover template comments with explanations, removed an unused layout from another assignment, and wrote README, architecture, and testing documents.</p>
+<h2>Course Outcomes</h2>
+<p>In Module One I planned for this enhancement to mainly meet Outcome 4, using well-founded techniques and tools, and I believe I met it through MVVM, Room, LiveData, background threading, and automated tests, which are the standard tools for professional Android work. I also planned to support Outcome 3 through a design trade-off, and the enhancement made that trade-off concrete: the app went from four Java classes to twenty-two in the main source set, which adds indirection, but each class has one job and the logic can be tested without a device. For Outcome 5, the security mindset, I fixed the login and Back button flow as planned, added logout, and moved a phone number out of the source code. Outcome 1 is supported by the clear package structure, comments, and documentation, which make the code easier for someone else to review. One update to my plan is that salted PBKDF2 password hashing, which I had listed under the databases category, is already in this version because the new login code needed it. In Milestone Four I will focus the database work on per-user inventories, schema constraints, and a migration that carries existing accounts into the new database and hashes their old plain-text passwords.</p>
+<h2>Reflection on the Process</h2>
+<p>The biggest lesson was that architecture is about where decisions live, not just about adding classes. Once I asked which layer should own each piece of code, many choices became easy. Validation belongs in the ViewModel, so it can be tested. A Toast or the SMS permission prompt belongs in the Activity, because a ViewModel must not hold a Context. I also learned to use one-time events for messages, because plain LiveData repeated the last toast every time the screen rotated. Writing tests against fake repositories changed how I designed the classes. If something was hard to test, that usually meant it was in the wrong layer.</p>
+<p>The main challenges were threading and verification. Room does not allow queries on the main thread, so I had to think through how results get back to the screen, using an executor and callbacks that post to LiveData. Unit tests on the JVM do not prove that the real database, permissions, or SMS work, so I ran the instrumented tests and walked through the app on an emulator. I registered, added items, entered an invalid phone number to see the error, granted the SMS permission, and confirmed that the alert appeared in the emulator&#x27;s Sent folder. I also rotated the screen and tested logout and Back. One limitation I found is that the new Room database uses a new file, so data from the original version is not carried over yet. I documented this as known work for the databases milestone rather than patching it here, which taught me to keep each enhancement&#x27;s scope clear and record what is left.</p>
+<h2>Incorporating Feedback</h2>
+<p>My instructor&#x27;s feedback on this milestone was positive: the overview and the explanation of how the enhancement meets the intent of the software design category met expectations, and the only deduction was for submitting late. Because no changes to the design were requested, I used the rest of the term to polish and extend it. Later enhancements built directly on this structure, which is the best evidence that the layered design worked: the search index plugged into the ViewModel without touching the screens, and the per-user database changes only needed the repository to pass a user id. Two details changed after this narrative was written. Password hashing moved from PBKDF2-HMAC-SHA256 with 120,000 iterations to PBKDF2-HMAC-SHA512 with 220,000, and older hashes are upgraded automatically at the next login, and the inventory screen now refuses to open without a signed-in user. The enhanced code, documentation, and tests are merged into the main branch of my repository.</p>
+<p>With this enhancement I fully met Outcome 4, using well-founded techniques and tools, and made strong progress on Outcome 5, the security mindset, and Outcome 1, collaborative environments, through the code structure and documentation. Outcome 3 was only partially met here, through the design trade-off of more classes for testable code; my algorithms enhancement completes it.</p>
+<h2>AI Acknowledgment</h2>
+<p>I used Anthropic&#x27;s Claude (Anthropic, 2026) as an assistant during this enhancement, for help planning, writing and testing code, and drafting and editing this narrative. I reviewed the code and results, ran the tests on my emulator, and confirmed that the work and explanations reflect my enhancement.</p>
+<h2>References</h2><ul class="refs">
+<li>Android Developers. (n.d.). <em>Guide to app architecture</em>. Google. Retrieved November 22, 2026, from https://developer.android.com/topic/architecture</li>
+<li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. https://claude.ai</li>
+</ul>
+      </article>
+      <ul class="downloads"><li><a href="documents/CS-499-Software-Design-and-Engineering-Narrative-Luis-Munoz.docx">Narrative</a> <span>Word</span></li></ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luis Munoz &middot; B.S. Computer Science, Southern New Hampshire University &middot; CS 499 Capstone, December 2026</p>
+      <p><a href="https://github.com/Luis-Mun">GitHub</a> &middot; <a href="https://github.com/Luis-Mun/android-mvvm-refactor">Artifact repository</a></p>
+    </div>
+  </footer>
+</body>
+</html>

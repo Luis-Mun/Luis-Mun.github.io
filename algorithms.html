@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms | Luis Munoz ePortfolio</title>
+  <meta name="description" content="Adding search, sorting, duplicate detection, and low-stock tracking, and measuring whether the data structures pay off.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Luis Munoz <span>Computer Science ePortfolio</span></a>
+      <nav aria-label="Portfolio sections"><ul><li><a href="index.html">Self-Assessment</a></li><li><a href="code-review.html">Code Review</a></li><li><a href="software-design.html">Software Design</a></li><li><a href="algorithms.html" aria-current="page">Algorithms</a></li><li><a href="databases.html">Databases</a></li></ul></nav>
+    </div>
+  </header>
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Enhancement 2: Algorithms and data structures</h1>
+      <p class="lead">Adding search, sorting, duplicate detection, and low-stock tracking, and measuring whether the data structures pay off.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap">
+
+    
+    <div class="compare">
+      <section class="panel before" aria-labelledby="orig-h">
+        <h2 id="orig-h">Original (CS 360)</h2>
+        <ul class="filelist"><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/MainActivity.java">MainActivity.java (no search or sort)</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/CustomAdapter.java">CustomAdapter.java (cursor only)</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/original-cs360">Whole original project</a></li></ul>
+      </section>
+      <section class="panel after" aria-labelledby="enh-h">
+        <h2 id="enh-h">Enhanced (CS 499)</h2>
+        <ul class="filelist"><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/main/java/com/example/firstapp_luismunoz/inventory/InventoryIndex.java">InventoryIndex.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/test/java/com/example/firstapp_luismunoz/inventory/InventoryIndexTest.java">InventoryIndexTest.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/androidTest/java/com/example/firstapp_luismunoz/benchmark/InventoryBenchmarkTest.java">Benchmark code</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/docs/benchmark.md">Benchmark write-up</a></li></ul>
+      </section>
+    </div>
+    <section aria-labelledby="sum-h">
+      <h2 id="sum-h">At a glance</h2>
+      <dl class="facts"><div><dt>What changed</dt><dd>A HashMap for lookups and duplicates, a TreeMap for prefix search, and a min-heap with lazy deletion for lowest stock.</dd></div><div><dt>Result</dt><dd>At 100,000 items: 1 &micro;s lookups vs. 914 &micro;s scanning. At 1,000 items a plain scan was faster, and the write-up says so.</dd></div><div><dt>Skills</dt><dd>Choosing data structures, complexity analysis, fair benchmarking, edge-case testing.</dd></div><div><dt>Outcomes</dt><dd>Fully met 3; supported 2 and 4.</dd></div></dl>
+      <div class="shots"><figure><img src="assets/search.jpg" alt="Search box filtering the grid to names starting with ap" loading="lazy"><figcaption>Prefix search</figcaption></figure><figure><img src="assets/sort.jpg" alt="Grid sorted by quantity from low to high" loading="lazy"><figcaption>Sort by quantity</figcaption></figure></div>
+    </section>
+    <section aria-labelledby="nar-h">
+      <h2 id="nar-h">Narrative</h2>
+      <article class="prose narrative">
+        <h2>Artifact Description</h2>
+<p>My artifact is the inventory-tracking Android app I built in Java in CS 360 Mobile Architecture and Programming during the summer of 2026. Users log in, keep a grid of items with quantities, and receive an SMS alert when an item runs out. In Milestone Two I restructured it into a Model-View-ViewModel architecture with Room. For this milestone I used the same app, because my code review showed that its biggest weakness in this category was not a slow algorithm but the lack of any algorithm at all. The original app had no search, no sorting, and no way to answer &quot;what is running low?&quot; Its only data structure was a database cursor read row by row into the grid, quantities were stored as text, and every tap of the add button created another row even when the name already existed.</p>
+<h2>Why I Selected This Artifact and How It Was Improved</h2>
+<p>I chose this artifact because it let me show the full reasoning behind choosing data structures: starting from the operations a user needs, picking a structure for each one, and then measuring whether the choice was worth it. I added an InventoryIndex class that keeps three structures in sync. A HashMap keyed by a normalized name (trimmed and lowercased) answers &quot;do I already have this item?&quot; in O(1) average time, which lets the app add to an existing item&#x27;s quantity instead of creating a duplicate when someone types &quot;apples&quot; for &quot;Apples.&quot; A TreeMap keyed by the same name supports search as you type. Because it keeps names in order, a prefix search jumps to the first match in O(log n) and reads the k matches, for O(log n + k), and the results come out already in alphabetical order. A PriorityQueue, which is a binary min-heap, keeps the item with the lowest quantity at the top for a new &quot;Lowest stock&quot; line on the screen. Java&#x27;s PriorityQueue takes linear time to remove an arbitrary element (Oracle, n.d.), so instead of removing old entries when a quantity changes, I give every entry a version number and skip stale entries when they reach the top. This technique, called lazy deletion, keeps each update at O(log n), and the heap is rebuilt in O(n) if stale entries ever outnumber live ones. I also added sorting by quantity in both directions with a comparator, O(n log n), and kept the RecyclerView&#x27;s DiffUtil so only changed cells are redrawn.</p>
+<p>The component I am proudest of is the benchmark, because it tests my own assumptions. An indexed SQLite query can also find rows in about O(log n), so the extra memory of in-memory structures is only justified if they are measurably faster. I wrote an instrumented test that runs on the Android emulator and compares the index, an indexed SQLite table, and a plain linear scan at 1,000, 10,000, and 100,000 generated items, using the median of repeated runs, the same queries for every approach, and two full runs that agreed within a few percent. Figure 1 shows the results. At 100,000 items the HashMap answered an exact lookup in about 1 microsecond, compared with 47 for SQLite and 914 for a linear scan, and the TreeMap prefix search was about 3 times faster than SQLite and 43 times faster than scanning. At 1,000 items, however, a simple scan was faster than the TreeMap and the heap. I documented that honestly, along with the cost of building the index, about 16 milliseconds at 1,000 items and 260 at 100,000.</p>
+<img class="figure" src="assets/benchmark.png" alt="Line charts comparing the in-memory structures, indexed SQLite, and a linear scan at 1,000, 10,000, and 100,000 items" loading="lazy">
+<p class="caption"><strong>Figure 1.</strong> <em>Median microseconds per operation on a Pixel 6 emulator, log scale. The in-memory structure is shown in green.</em></p>
+<h2>Course Outcomes</h2>
+<p>In Module One I planned for this enhancement to mainly meet Outcome 3, designing and evaluating computing solutions while managing trade-offs, and I believe I met it. I did not just implement the structures; I analyzed their time complexity, weighed their O(n) extra memory and the cost of keeping them in sync with the database, and used measured results to decide where they pay off. I also planned to support Outcome 4 through Java&#x27;s collections and DiffUtil, and Outcome 2 through charts and a clear write-up, which became the benchmark document and Figure 1 in the repository. One update to my plan is that I moved duplicate detection into this milestone, because the HashMap made it natural. In Milestone Four I will back it up with a UNIQUE database constraint, so the rule holds even if two adds happen at the same moment.</p>
+<h2>Reflection on the Process</h2>
+<p>The most important lesson was that Big-O notation describes growth, not speed at a particular size. I expected the heap and the TreeMap to win everywhere. The benchmark showed that at 1,000 items a straight loop over an array beat them, because a small array fits in the processor&#x27;s cache and the fancier structures pay for object allocation. It also showed that SQLite has a fixed cost of about 50 microseconds per query from crossing into native code, so it never beat the HashMap even though both scale well. These results changed how I will talk about performance: the right answer depends on the expected data size, and it should be measured instead of assumed.</p>
+<p>I faced three main challenges. The first was keeping three structures consistent. Two old rows could have the same name, so I keyed the TreeMap by name plus id, and I wrote tests for stale heap entries, deletes, legacy duplicates, and a thousand random updates. The project now has 51 unit tests. The second was designing a fair benchmark. My first results for 1,000 items were inflated because the runtime had not finished compiling the code, so I added a warm-up pass. I also made the linear scan avoid creating new strings, so it was not slowed artificially. The third was a design trade-off I had to accept. The app rebuilds the index each time Room publishes new data, which is simple and correct but takes about 260 milliseconds at 100,000 items. That is fine for a realistic inventory, and I recorded incremental updates or a background rebuild as future work.</p>
+<h2>Incorporating Feedback</h2>
+<p>My instructor&#x27;s feedback was that the submission captured the key requirements, explained the choice of artifact and the skills it shows, and had no major areas that needed improvement. I kept the design and focused the polish on making the results easy to check: the benchmark code, both raw result files, the chart, and a written analysis are in the repository, so a reader can rerun the measurements. The database enhancement that followed also strengthened this one. Each user&#x27;s index now holds only that user&#x27;s items, and the duplicate detection I built here with a HashMap is now backed by a UNIQUE constraint in the database, so the rule holds even if two adds happen at the same moment.</p>
+<p>With this enhancement I fully met Outcome 3, designing and evaluating solutions while managing trade-offs, and supported Outcome 4 through Java collections and DiffUtil and Outcome 2 through the chart and write-up. I do not feel any planned outcome went unmet; Outcome 5 was not a goal of this enhancement and is covered by the database work.</p>
+<h2>AI Acknowledgment</h2>
+<p>I used Anthropic&#x27;s Claude (Anthropic, 2026) as an assistant during this milestone, for help planning the enhancement, writing and testing code, setting up the benchmark, and drafting and editing this narrative. I reviewed the code and results, ran the tests and the benchmark on my emulator, and confirmed that the work and the explanations reflect my enhancement.</p>
+<h2>References</h2><ul class="refs">
+<li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. https://claude.ai</li>
+<li>Oracle. (n.d.). <em>Class PriorityQueue&lt;E&gt;</em>. Java SE 17 &amp; JDK 17 API documentation. Retrieved November 29, 2026, from https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/PriorityQueue.html</li>
+</ul>
+      </article>
+      <ul class="downloads"><li><a href="documents/CS-499-Algorithms-and-Data-Structures-Narrative-Luis-Munoz.docx">Narrative</a> <span>Word</span></li></ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luis Munoz &middot; B.S. Computer Science, Southern New Hampshire University &middot; CS 499 Capstone, December 2026</p>
+      <p><a href="https://github.com/Luis-Mun">GitHub</a> &middot; <a href="https://github.com/Luis-Mun/android-mvvm-refactor">Artifact repository</a></p>
+    </div>
+  </footer>
+</body>
+</html>

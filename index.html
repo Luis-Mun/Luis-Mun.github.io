@@ -3,66 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luis Munoz | Computer Science ePortfolio</title>
-  <meta name="description" content="Computer Science ePortfolio of Luis Munoz, showing work in software design, algorithms and data structures, and databases.">
+  <title>Self-Assessment | Luis Munoz ePortfolio</title>
+  <meta name="description" content="Computer Science ePortfolio, Southern New Hampshire University. I build software and make it secure.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="url">luis-mun.github.io</p>
-      <h1>Luis Munoz</h1>
-      <p class="lead">Computer Science ePortfolio, Southern New Hampshire University</p>
-      <p>This portfolio follows one application from my coursework, my CS 360 Android inventory app, as I enhance it in software design, algorithms and data structures, and databases.</p>
-      <a class="profile" href="https://github.com/Luis-Mun">View my GitHub profile</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Luis Munoz <span>Computer Science ePortfolio</span></a>
+      <nav aria-label="Portfolio sections"><ul><li><a href="index.html" aria-current="page">Self-Assessment</a></li><li><a href="code-review.html">Code Review</a></li><li><a href="software-design.html">Software Design</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="databases.html">Databases</a></li></ul></nav>
     </div>
   </header>
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Luis Munoz</h1>
+      <p class="lead">Computer Science ePortfolio, Southern New Hampshire University. I build software and make it secure.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap">
 
-  <main class="wrap">
-    <section aria-labelledby="enhancements">
-      <h2 id="enhancements">Planned enhancements</h2>
-      <div class="cards">
-        <article class="card">
-          <p class="category">Software design and engineering</p>
-          <h3>Clean architecture</h3>
-          <p>Separating screens, app logic, and data access with MVVM, so that the app is easier to test and change.</p>
-          <p class="status progress">First draft in GitHub</p>
-        </article>
-        <article class="card">
-          <p class="category">Algorithms and data structures</p>
-          <h3>Search and efficient updates</h3>
-          <p>Adding search, sorting, and low-stock tracking with data structures chosen and benchmarked for each operation.</p>
-          <p class="status planned">Planned</p>
-        </article>
-        <article class="card">
-          <p class="category">Databases</p>
-          <h3>Secure, reliable data</h3>
-          <p>Hashing passwords, strengthening the schema, separating data by user, and upgrading the database without data loss.</p>
-          <p class="status progress">Partly drafted in GitHub</p>
-        </article>
-      </div>
-      <p class="draft-link">Draft code: <a href="https://github.com/Luis-Mun/android-mvvm-refactor">android-mvvm-refactor</a></p>
+    <ul class="stats" aria-label="Portfolio at a glance"><li><strong>3</strong><span>enhancements to one app</span></li><li><strong>56</strong><span>JVM unit tests</span></li><li><strong>20</strong><span>tests on an Android emulator</span></li><li><strong>1&nbsp;&micro;s</strong><span>name lookup at 100,000 items, down from 914&nbsp;&micro;s</span></li></ul>
+    <section aria-labelledby="sa-h">
+      <h2 id="sa-h">Professional self-assessment</h2>
+      <article class="prose">
+        <p>I came into the Computer Science program at Southern New Hampshire University expecting to work in IT support, because fixing computers was the part of technology I already knew. I am finishing it with a clearer goal: to build software and be the person who makes it secure. This ePortfolio is the evidence for that goal. It follows one application, an Android inventory app I first wrote in CS 360, from a working but fragile class project to a tested, layered, and secured app, and it shows the code review, the original code, the enhanced code, and what I learned at each step. This assessment introduces the skills the program gave me and how the pieces of the portfolio fit together.</p><h3>How the program shaped my goals</h3><p>My plans changed twice. Programming courses such as CS 300, CS 360, and CS 465 showed me that I enjoy building applications, so I aimed for software engineering. Then CS 305 Software Security and my cybersecurity courses, CYB 200 and CYB 210, showed me how systems are attacked and defended, and the capstone made the connection concrete: the fixes I found most rewarding were the security ones, such as replacing plain-text passwords. I now aim for application security or security-focused software engineering, and I plan to earn CompTIA Security+ and then an AWS certification. Building this ePortfolio also changed how I present my work. Instead of listing courses, I can point an employer to code they can run, tests they can read, and measured results they can question.</p><h3>Collaborating in a team environment</h3><p>Most real software is built and maintained by teams, and the program taught me practices that make that work. In CS 250 Software Development Lifecycle I worked through a Scrum project, writing user stories and test cases and communicating with a tester about defects. In this capstone I treated my own old code the way a teammate would: I recorded a code review that walks through the existing code, names each problem with a file and line number, and proposes a fix, so a reviewer can disagree with a specific decision rather than a vague opinion. I keep my work in Git with small, described commits, separate branches for each enhancement, and READMEs and design documents that let someone else build, test, and extend the project.</p><h3>Communicating with stakeholders</h3><p>I have learned to match the message to the audience. My code review video and slide deck were written for peers and a manager, so they lead with what the app does and why each change matters before going into code. My enhancement narratives explain decisions for an instructor, and my repository documentation is written for developers, with build steps, test commands, and known limitations stated plainly. When the data surprised me, I reported it: my benchmark write-up says where my own data structures lost to a simple loop, and my database notes describe a bug that real-device testing found after my unit tests had passed.</p><h3>Data structures and algorithms</h3><p>CS 300 taught me to choose between vectors, linked lists, hash tables, and binary search trees by their time complexity, and CS 370 added reinforcement learning, where I trained a Q-learning agent to solve a treasure hunt maze. In the capstone I applied that to a real feature: a HashMap for exact lookups and duplicate detection, a TreeMap for prefix search, and a binary min-heap with lazy deletion for the lowest-stock items. More importantly, I measured the choices. At 100,000 items an exact lookup took about 1 microsecond in the HashMap against about 914 for a linear scan, but at 1,000 items the simple scan beat the heap. That taught me that Big-O notation describes growth, not speed at a given size, and that the right structure depends on realistic data.</p><h3>Software engineering and databases</h3><p>CS 230 introduced design patterns, CS 320 taught me to write JUnit tests that prove code meets its requirements, and CS 465 had me build a full-stack MEAN application, which I later containerized with Docker and a GitHub Actions build pipeline. In the capstone I rebuilt my Android app around the Model-View-ViewModel pattern with Room, LiveData, and a repository layer, so the logic can be tested without a device. The project now has 56 unit tests and 20 tests that run on an Android emulator. On the database side I redesigned the schema with foreign keys, case-insensitive unique constraints, and triggers that reject invalid data, and I replaced an upgrade routine that would have deleted every record with a migration that runs in one transaction and rolls back on failure.</p><h3>Security</h3><p>Security runs through all of my work now. CS 305 taught me to think about vulnerabilities and data integrity, and my CYB courses added the network and threat side. In the capstone I found that the original app stored passwords in plain text, let the Back button reopen a filled-in login screen, and kept a phone number in its source code. I fixed each one, replaced the plain-text passwords with salted PBKDF2-HMAC-SHA512 hashes, imported and then deleted the old password file, excluded sensitive data from device backups, and limited login attempts. I chose the hashing setting by measuring it: OWASP treats two settings as equally strong, and the one I picked took about 0.9 seconds per login on the emulator instead of 1.9 to 3.2. I also learned the limits of each control, such as why a login lockout cannot protect a stolen database file but a slow hash can.</p><h3>How the artifacts fit together</h3><p>All three enhancements use the same artifact, so a reader can follow one application through the full software lifecycle. The code review shows the starting point and the plan. The software design and engineering enhancement restructures the app into testable layers and fixes the review&#x27;s design and security findings. The algorithms and data structures enhancement builds on that structure to add search, sorting, duplicate detection, and low-stock tracking, backed by a benchmark. The databases enhancement secures and separates the data and moves existing users forward safely. Together they cover all five course outcomes: collaboration through the code review and documentation, communication through the video, narratives, and charts, algorithmic trade-offs through the benchmark, well-founded tools and techniques through MVVM, Room, and automated testing, and a security mindset through the hashing, data separation, and migration work. Each page that follows shows the original code, the enhanced code, and the narrative for one enhancement.</p><h3>AI acknowledgment</h3><p>I used Anthropic&#x27;s Claude (Anthropic, 2026) as an assistant during the capstone, for help planning, writing and testing code, and drafting and editing my documents, including this assessment. I reviewed the work, ran the tests and benchmarks myself, and confirmed that everything here reflects my own work and goals.</p>
+      </article>
+      <ul class="downloads"><li><a href="documents/CS-499-Professional-Self-Assessment-Luis-Munoz.docx">Professional self-assessment</a> <span>Word</span></li></ul>
     </section>
-
-    <section aria-labelledby="sections">
-      <h2 id="sections">ePortfolio contents</h2>
-      <ul class="contents">
-        <li><span>Professional self-assessment</span><span class="soon">Coming soon</span></li>
-        <li><span>Code review</span><span class="soon">Coming soon</span></li>
-        <li><span>Enhancement narratives</span><span class="soon">Coming soon</span></li>
-      </ul>
+    <section aria-labelledby="tour-h">
+      <h2 id="tour-h">Explore the portfolio</h2>
+      <p>All three enhancements were made to the same artifact, an Android inventory app from CS 360. Each page shows the
+      original code, the enhanced code, and the narrative for that enhancement.</p>
+      <ul class="cards"><li class="card"><a href="code-review.html"><h3>Code review</h3><p>Recorded walkthrough of the original app, its problems, and the enhancement plan.</p><span class="tag">Video, about 26 minutes</span></a></li><li class="card"><a href="software-design.html"><h3>Enhancement 1: Software design and engineering</h3><p>MVVM architecture with Room, a repository layer, and automated tests.</p><span class="tag">Outcomes 1, 4, 5</span></a></li><li class="card"><a href="algorithms.html"><h3>Enhancement 2: Algorithms and data structures</h3><p>Search, sorting, duplicate detection, and a low-stock heap, backed by a benchmark.</p><span class="tag">Outcomes 2, 3, 4</span></a></li><li class="card"><a href="databases.html"><h3>Enhancement 3: Databases</h3><p>Per-user schema, safe migration, legacy import, and hashed passwords.</p><span class="tag">Outcomes 3, 4, 5</span></a></li></ul>
     </section>
-
-    <section aria-labelledby="more">
-      <h2 id="more">More projects</h2>
-      <ul class="links">
-        <li><a href="https://github.com/Luis-Mun/travlr-cloud-platform">travlr-cloud-platform</a>: Travlr rebuilt with Angular, Express, MongoDB, Docker, and automated checks.</li>
-        <li><a href="https://github.com/Luis-Mun/travlr-analytics-engine">travlr-analytics-engine</a>: planned MongoDB analytics for Travlr.</li>
-        <li><a href="https://github.com/Luis-Mun/pathfinding-algorithm-comparator">pathfinding-algorithm-comparator</a>: planned comparison of Q-learning, A*, and Dijkstra.</li>
-        <li><a href="https://github.com/Luis-Mun/java-game-state-manager">java-game-state-manager</a>: planned custom data structures in Java.</li>
-        <li><a href="https://github.com/Luis-Mun/android-cloud-sync">android-cloud-sync</a>: planned cloud sync for the Android app.</li>
+    <section aria-labelledby="more-h">
+      <h2 id="more-h">Other work</h2>
+      <ul class="plain">
+        <li><a href="https://github.com/Luis-Mun/travlr-cloud-platform">Travlr Cloud Platform</a>: my CS 465 travel site
+        rebuilt as an Angular, Express, and MongoDB application with JWT sign-in, Docker Compose, and GitHub Actions.</li>
+        <li><a href="https://github.com/Luis-Mun/android-mvvm-refactor">android-mvvm-refactor</a>: the complete artifact repository, with documentation and tests.</li>
       </ul>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luis Munoz &middot; B.S. Computer Science, Southern New Hampshire University &middot; CS 499 Capstone, December 2026</p>
+      <p><a href="https://github.com/Luis-Mun">GitHub</a> &middot; <a href="https://github.com/Luis-Mun/android-mvvm-refactor">Artifact repository</a></p>
+    </div>
+  </footer>
 </body>
 </html>

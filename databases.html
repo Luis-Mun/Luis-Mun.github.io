@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Databases | Luis Munoz ePortfolio</title>
+  <meta name="description" content="Separating data by user, enforcing rules in the database, upgrading safely, and protecting passwords.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Luis Munoz <span>Computer Science ePortfolio</span></a>
+      <nav aria-label="Portfolio sections"><ul><li><a href="index.html">Self-Assessment</a></li><li><a href="code-review.html">Code Review</a></li><li><a href="software-design.html">Software Design</a></li><li><a href="algorithms.html">Algorithms</a></li><li><a href="databases.html" aria-current="page">Databases</a></li></ul></nav>
+    </div>
+  </header>
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>Enhancement 3: Databases</h1>
+      <p class="lead">Separating data by user, enforcing rules in the database, upgrading safely, and protecting passwords.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap">
+
+    
+    <div class="compare">
+      <section class="panel before" aria-labelledby="orig-h">
+        <h2 id="orig-h">Original (CS 360)</h2>
+        <ul class="filelist"><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/DatabaseHelper.java">DatabaseHelper.java (plain-text passwords, DROP on upgrade)</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/original-cs360/app/src/main/java/com/example/firstapp_luismunoz/LoginActivity.java">LoginActivity.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/original-cs360">Whole original project</a></li></ul>
+      </section>
+      <section class="panel after" aria-labelledby="enh-h">
+        <h2 id="enh-h">Enhanced (CS 499)</h2>
+        <ul class="filelist"><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/main/java/com/example/firstapp_luismunoz/data/database/Migrations.java">Migrations.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/main/java/com/example/firstapp_luismunoz/data/database/LegacyDatabaseImporter.java">LegacyDatabaseImporter.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/app/src/main/java/com/example/firstapp_luismunoz/utils/PasswordHasher.java">PasswordHasher.java</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/tree/main/app/schemas">Schemas v1 and v2</a></li><li><a href="https://github.com/Luis-Mun/android-mvvm-refactor/blob/main/docs/database.md">Database design write-up</a></li></ul>
+      </section>
+    </div>
+    <section aria-labelledby="sum-h">
+      <h2 id="sum-h">At a glance</h2>
+      <dl class="facts"><div><dt>What changed</dt><dd>owner_id on every item, case-insensitive UNIQUE rules, triggers against negative quantities, and a transactional migration.</dd></div><div><dt>Security</dt><dd>Salted PBKDF2-HMAC-SHA512 hashes, the plain-text file imported and deleted, backups excluded, login lockout.</dd></div><div><dt>Tested for real</dt><dd>Installed the original app, created data, upgraded in place: the old password still logs in and is now hashed.</dd></div><div><dt>Outcomes</dt><dd>Fully met 5 and 4; supported 3.</dd></div></dl>
+      <div class="shots"><figure><img src="assets/lockout.jpg" alt="Login screen showing the too many failed attempts message" loading="lazy"><figcaption>Lockout after five failed logins</figcaption></figure></div>
+    </section>
+    <section aria-labelledby="nar-h">
+      <h2 id="nar-h">Narrative</h2>
+      <article class="prose narrative">
+        <h2>Artifact Description</h2>
+<p>My artifact is the inventory-tracking Android app I built in Java in CS 360 Mobile Architecture and Programming in the summer of 2026. It lets users register, log in, track item quantities, and get an SMS alert when an item runs out. In Milestones Two and Three I restructured it with Model-View-ViewModel and Room and added search, sorting, and a low-stock heap. This milestone focuses on the data itself. The original app stored everything in a hand-written SQLite database named AppDatabase.db, where passwords were saved in plain text, quantities were stored as text, every account shared one inventory, and any schema change would have dropped both tables.</p>
+<h2>Why I Selected This Artifact and How It Was Improved</h2>
+<p>I chose this artifact for the databases category because my code review found its most serious problems in its data layer, and fixing them required real database work rather than cosmetic changes. I redesigned the schema so each user has a numeric id and every item has an owner_id that references it, with ON DELETE CASCADE. Every query, update, and delete now filters on the signed-in user, so one user cannot read or change another user&#x27;s items even with a guessed item id. A UNIQUE(owner_id, name) index with a case-insensitive collation stops duplicate items at the database level, and usernames are unique in the same way. Quantity is a real INTEGER, and because Room cannot declare CHECK constraints, I added triggers that make the database itself reject a negative quantity.</p>
+<p>The most important improvement is how the app moves existing data forward. I replaced the original drop-everything upgrade with a version 1 to 2 Room migration that runs in one transaction: it keeps every account (usernames that differ only by case become one), assigns the shared items to the first registered user, merges names that differ only by case, and clamps invalid quantities, and if any step fails the whole upgrade rolls back (Android Developers, n.d.-b). I also wrote a one-time importer for the original app&#x27;s AppDatabase.db. It hashes each plain-text password with a new salt, converts text quantities, and deletes the old file only after the import commits. Passwords now use PBKDF2-HMAC-SHA512 with 220,000 iterations, and every stored hash records its scheme and iteration count, so older hashes are upgraded automatically at the next login. Finally, I excluded the database and the alert phone number from cloud backup and device transfer (Android Developers, n.d.-a) and added a lockout after five failed logins. Table 1 maps each code review finding to its fix.</p>
+<div class="table-scroll"><table><tr><th scope="col">Code review finding</th><th scope="col">Enhancement</th></tr><tr><td>Plain-text passwords</td><td>Salted PBKDF2-HMAC-SHA512, 220,000 iterations, upgraded on login</td></tr><tr><td>Quantity stored as TEXT</td><td>INTEGER with triggers that reject negative values</td></tr><tr><td>One inventory shared by every account</td><td>owner_id on every item; all queries filtered by user</td></tr><tr><td>Duplicate rows for the same item</td><td>UNIQUE(owner_id, name), case-insensitive</td></tr><tr><td>onUpgrade dropped every table</td><td>Transactional version 1 to 2 migration with rollback</td></tr><tr><td>Old plain-text database left on the device</td><td>One-time import that hashes passwords, then deletes the file</td></tr><tr><td>Backups could copy the password data</td><td>Database and phone number excluded from backup and transfer</td></tr><tr><td>Unlimited login attempts</td><td>Five failures lock the form for 30 seconds</td></tr></table></div>
+<p class="caption"><strong>Table 1.</strong> <em>Code review findings and the database enhancements that address them.</em></p>
+<h2>Course Outcomes</h2>
+<p>In Module One I planned for this enhancement to mainly meet Outcome 5, developing a security mindset, and I believe I met it. I designed against what an attacker could do with a stolen phone backup or database file: passwords are slow salted hashes, the plain-text file is removed, backups exclude the data, and the database itself refuses invalid or cross-user writes instead of trusting the app&#x27;s code. I also planned to support Outcome 4 through Room, migrations, and instrumented tests, and Outcome 3 through the hashing and indexing trade-offs, and both are covered: the project now has 56 unit tests and 20 tests that run on the emulator. One update to my plan is the hashing setting. I had planned to raise the iteration count to the OWASP figure for PBKDF2-HMAC-SHA256, but when I measured it on the emulator a single login took about 1.9 to 3.2 seconds. OWASP lists PBKDF2-HMAC-SHA512 with 220,000 iterations as equivalent in the defense it provides (OWASP Foundation, n.d.), and it took about 0.9 seconds, so I chose it. With this milestone, all five course outcomes are covered by my enhancements, and the final ePortfolio will complete Outcomes 1 and 2.</p>
+<h2>Reflection on the Process</h2>
+<p>The biggest lesson was that a database enhancement is only as good as its path for existing data. Designing the new schema was the easy part; deciding what happens to data that breaks the new rules was the real work. Two old rows named &quot;Apples&quot; and &quot;apples&quot; cannot both survive a case-insensitive unique index, so I had to choose to merge them and add their quantities. Old items had no owner, so I assigned them to the first account, which is the decision I asked for feedback on in my code review. Writing these rules down as SQL and then testing them against a real version 1 database showed me how much care a migration needs, and why it has to be one transaction.</p>
+<p>I faced two challenges that taught me the value of testing against reality. The first was a bug my unit tests missed. My importer test built a fake legacy database from memory, but when I installed the real CS 360 app on the emulator, created an account, and then installed the new version over it, the import failed: the original columns are named itemName and itemQuantity, not name and quantity. Because I had designed the import to roll back and keep the old file, nothing was lost, and after the fix the next start imported the account and deleted the plain-text file. I corrected the test so it now uses the original schema exactly. The second challenge was the security and usability trade-off in password hashing, which I resolved with measurements instead of guesses. I also learned the limits of each control. The login lockout only slows guessing through the app itself, and someone with a copy of the file could bypass it, which is why the slow salted hash is the real protection.</p>
+<h2>Incorporating Feedback</h2>
+<p>My instructor&#x27;s feedback was that the narrative summarized the changes well, explained why I chose the artifact, and that the portfolio was capturing the intent of the course. Since no changes were requested, my final polish was verification. Before submitting, I rechecked the OWASP Password Storage Cheat Sheet and found that its current figure for PBKDF2-HMAC-SHA512 is 220,000 iterations, so I used that value and reran every test and the full upgrade from the original app with it. I also documented the schema, the migration rules, and the hashing measurements in the repository so another developer can review the decisions.</p>
+<p>With this enhancement I fully met Outcome 5, the security mindset, and Outcome 4, using well-founded techniques and tools, and supported Outcome 3 through the hashing and indexing trade-offs. I do not feel any outcome went unmet.</p>
+<h2>AI Acknowledgment</h2>
+<p>I used Anthropic&#x27;s Claude (Anthropic, 2026) as an assistant during this milestone, for help planning the schema and migration, writing and testing code, running the emulator checks, and drafting and editing this narrative. I reviewed the code and results, ran the tests on my emulator, and confirmed that the work and explanations reflect my enhancement.</p>
+<h2>References</h2><ul class="refs">
+<li>Android Developers. (n.d.-a). <em>Back up user data with Auto Backup</em>. Google. Retrieved November 29, 2026, from https://developer.android.com/identity/data/autobackup</li>
+<li>Android Developers. (n.d.-b). <em>Migrate your Room database</em>. Google. Retrieved November 29, 2026, from https://developer.android.com/training/data-storage/room/migrating-db-versions</li>
+<li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. https://claude.ai</li>
+<li>OWASP Foundation. (n.d.). <em>Password storage cheat sheet</em>. OWASP Cheat Sheet Series. Retrieved November 29, 2026, from https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</li>
+</ul>
+      </article>
+      <ul class="downloads"><li><a href="documents/CS-499-Databases-Narrative-Luis-Munoz.docx">Narrative</a> <span>Word</span></li></ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Luis Munoz &middot; B.S. Computer Science, Southern New Hampshire University &middot; CS 499 Capstone, December 2026</p>
+      <p><a href="https://github.com/Luis-Mun">GitHub</a> &middot; <a href="https://github.com/Luis-Mun/android-mvvm-refactor">Artifact repository</a></p>
+    </div>
+  </footer>
+</body>
+</html>
